@@ -69,7 +69,6 @@ export function useAdminForm<T extends Record<string, unknown>>(
     if (schema) {
       const parsed = schema.safeParse(current);
       if (!parsed.success) {
-        console.log(current);
         setFieldErrors(
           parsed.error.issues.map((issue) => ({
             field: issue.path.map(String).join("."),
@@ -143,7 +142,6 @@ export function useAdminForm<T extends Record<string, unknown>>(
         : [{ code: "CONNECTION_ERROR", message: "Erro de rede inesperado" }],
     );
 
-    console.log(JSON.stringify(errors, null, 2));
 
     const networkErrors = errors.filter((e) => e.code === "CONNECTION_ERROR");
     const confirmErrors = errors.filter(isConfirmError);

@@ -11,18 +11,9 @@
     "seed": "tsx src/db/drizzle/seed.ts"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
     "@uiw/react-md-editor": "^4.0.11",
-    "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^12.6.2",
-    "cloudinary": "^2.9.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
-    "dotenv": "^17.4.2",
-    "drizzle-orm": "^0.45.1",
-    "file-type": "^21.3.4",
-    "focus-trap-react": "^12.0.0",
-    "jose": "^6.2.2",
     "lucide-react": "^0.577.0",
     "next": "16.1.6",
     "react": "19.2.3",
@@ -34,16 +25,12 @@
     "remark-gfm": "^4.0.1",
     "sanitize-html": "^2.17.2",
     "server-only": "^0.0.1",
-    "sharp": "^0.34.5",
-    "slugify": "^1.6.9",
     "tailwind-merge": "^3.7.0",
-    "uuid": "^13.0.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -52,6 +39,7 @@
     "drizzle-kit": "^0.31.9",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "knip": "^6.49.0",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5"

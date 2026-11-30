@@ -8,7 +8,7 @@ import { authenticatedApiRequest } from "@/utils/authenticated-api-request";
 import { getZodErrorMessages } from "@/utils/get-zod-error-message";
 
 export async function UpdateUserPasswordAction(
-  prevState: ActionResult,
+  _prevState: ActionResult,
   formData: FormData,
 ): Promise<ActionResult> {
   const validation = await validateActionRequest();

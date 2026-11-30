@@ -16,7 +16,7 @@ import { revalidateTag } from "next/cache";
 
 export async function updatePostAction(
   postId: string,
-  prevState: FormActionResult<PostFormStateDto>,
+  _prevState: FormActionResult<PostFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<PostFormStateDto>> {
   const validation = await validateActionRequest();
@@ -68,9 +68,6 @@ export async function updatePostAction(
 
   revalidateTag("posts", "max");
   revalidateTag(`post-${post.id}`, "max");
-
-  console.log("------------------------------")
-  console.log("ESTOU AQUI")
-  console.log("------------------------------")
+  
   redirectWithNotice(`author/post/${post.id}`, Notice.POST_UPDATED);
 }

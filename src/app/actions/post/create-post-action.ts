@@ -14,7 +14,7 @@ import { authenticatedApiRequest } from "@/utils/authenticated-api-request";
 import { revalidateTag } from "next/cache";
 
 export async function createPostAction(
-  prevState: FormActionResult<PostFormStateDto>,
+  _prevState: FormActionResult<PostFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<PostFormStateDto>> {
   const validation = await validateActionRequest();

@@ -14,7 +14,7 @@ type ApiRequestSuccess<T> = {
 
 export type ApiRequest<T> = ApiRequestError | ApiRequestSuccess<T>;
 
-export const apiUrl = process.env.API_URL || "http://localhost:3001";
+const apiUrl = process.env.API_URL || "http://localhost:3001";
 
 export async function apiRequest<T>(
   path: string,
@@ -46,7 +46,6 @@ export async function apiRequest<T>(
     return { data: body as T, success: true };
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") throw err;
-    console.log("CHEGUEI AQUI")
     return {
       errors: [
         { code: "500", message: "Não foi possível conectar-se ao servidor" },

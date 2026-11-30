@@ -13,7 +13,7 @@ import {
 import { authenticatedApiRequest } from "@/utils/authenticated-api-request";
 
 export async function UpdateUserAction(
-  prevState: FormActionResult<UserFormStateDto>,
+  _prevState: FormActionResult<UserFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<UserFormStateDto>> {
   const validation = await validateActionRequest();

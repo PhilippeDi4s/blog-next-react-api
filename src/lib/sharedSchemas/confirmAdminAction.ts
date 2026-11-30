@@ -23,7 +23,7 @@ export const AdminReasonFormStateSchema = z.object({
   reason: z.string().default(""),
 });
 
-export const ConfirmPassworSchema = z.object({
+const ConfirmPassworSchema = z.object({
   password: z.string().min(1).trim(),
 });
 
@@ -33,9 +33,5 @@ export const ConfirmActionAdminSchema = z.object({
 });
 
 export const idSchema = z.uuid("ID inválido");
-
-export type AdminReasonFormStateDto = z.infer<
-  typeof AdminReasonFormStateSchema
->;
 
 export type ConfirmActionAdminDto = z.infer<typeof ConfirmActionAdminSchema>;
