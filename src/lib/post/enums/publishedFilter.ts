@@ -6,7 +6,7 @@ export enum PublishedFilter {
   PUBLISHED = "true",
 }
 
-export const PUBLISHED_FILTER_LABELS: Record<PublishedFilter, string> = {
+const PUBLISHED_FILTER_LABELS: Record<PublishedFilter, string> = {
   [PublishedFilter.DRAFT]: "Rascunhos",
   [PublishedFilter.INCLUDE_ALL]: "Todos",
   [PublishedFilter.PUBLISHED]: "Publicados",
@@ -24,10 +24,3 @@ export const publishedFilterOptions = Object.values(PublishedFilter).map(
           : FilesIcon,
   }),
 );
-
-export function publishedFilterFromBoolean(
-  value?: boolean,
-): PublishedFilter {
-  if (value === undefined) return PublishedFilter.INCLUDE_ALL;
-  return value ? PublishedFilter.PUBLISHED : PublishedFilter.DRAFT;
-}

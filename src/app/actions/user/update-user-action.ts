@@ -2,7 +2,7 @@
 
 import { validateActionRequest } from "@/lib/auth/validate-action-request";
 import { parseFormData } from "@/lib/forms/parse-form-data";
-import { Notice, redirectWithNotice, showMessage } from "@/lib/notifications";
+import { Notice, redirectWithNotice } from "@/lib/notifications";
 import { FormActionResult } from "@/lib/shared/types/action";
 import {
   UpdateUserResponseDto,
@@ -13,7 +13,7 @@ import {
 import { authenticatedApiRequest } from "@/utils/authenticated-api-request";
 
 export async function UpdateUserAction(
-  prevState: FormActionResult<UserFormStateDto>,
+  _prevState: FormActionResult<UserFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<UserFormStateDto>> {
   const validation = await validateActionRequest();

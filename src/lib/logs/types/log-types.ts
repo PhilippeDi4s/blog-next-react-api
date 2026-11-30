@@ -1,7 +1,6 @@
 import { ActionType } from "@/lib/logs/enums/actionType";
 import type { EntityType } from "@/lib/logs/enums/entityType";
 import { Roles } from "@/lib/user/enums/roles";
-import { UserSummaryDto } from "@/lib/user/schemas";
 
 type UserLog = {
   id: string;

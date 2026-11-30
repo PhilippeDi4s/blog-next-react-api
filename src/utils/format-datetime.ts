@@ -18,9 +18,3 @@ export function formatDate(rawDate: string): string {
   });
 }
 
-export function formatHour(hourMs: number): string {
-  const date = new Date(hourMs);
-  return format(date, "HH:mm:ss", {
-    locale: ptBR,
-  });
-}

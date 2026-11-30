@@ -18,7 +18,6 @@ export async function logoutAction(): Promise<ActionResult> {
   });
 
   if (!res.success) {
-    console.log(res.errors);
     return {
       success: false,
       errors: res.errors,

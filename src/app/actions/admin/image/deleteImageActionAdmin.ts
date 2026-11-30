@@ -11,7 +11,6 @@ export async function deleteImageActionAdmin(
   imageId: string,
   formData: FormData,
 ): Promise<ActionResult> {
-  console.log(formData);
   const idErrors = validateId(imageId);
   if (idErrors) return { success: false, errors: idErrors };
 
@@ -22,7 +21,6 @@ export async function deleteImageActionAdmin(
     Object.fromEntries(formData),
   );
   if (!parsed.success) {
-    console.log(getZodErrorMessages(parsed.error))
     return {
       success: false,
       errors: getZodErrorMessages(parsed.error),

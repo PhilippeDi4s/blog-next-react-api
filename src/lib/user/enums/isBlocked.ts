@@ -6,7 +6,7 @@ export enum BlockedFilter {
   BLOCKED_ONLY = "true",
 }
 
-export const BLOCKED_FILTERS_LABEL: Record<BlockedFilter, string> = {
+const BLOCKED_FILTERS_LABEL: Record<BlockedFilter, string> = {
   [BlockedFilter.NOT_BLOCKED]: "Não bloqueados",
   [BlockedFilter.INCLUDE_ALL]: "Todos",
   [BlockedFilter.BLOCKED_ONLY]: "Bloqueados",
@@ -24,8 +24,3 @@ export const blockedFilterOptions = Object.values(BlockedFilter).map(
           : UsersIcon,
   }),
 );
-
-export function blockedFilterFromBoolean(value?: boolean): BlockedFilter {
-  if (value === undefined) return BlockedFilter.INCLUDE_ALL;
-  return value ? BlockedFilter.BLOCKED_ONLY : BlockedFilter.NOT_BLOCKED;
-}

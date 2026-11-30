@@ -22,34 +22,9 @@ const findAllImagesOwnedCached = async (
   return toQueryResult(result);
 };
 
-const findImageByIdCached = async (
-  id: string,
-  jwtToken: string,
-): Promise<QueryResult<ImageResponseDto>> => {
-  "use cache";
-  cacheTag("images");
-  cacheTag(`image-${id}`);
-
-  const result = await authenticatedApiRequest<ImageResponseDto>(
-    `/images/${id}`,
-    jwtToken,
-    {
-      headers: { "Content-Type": "application/json" },
-    },
-  );
-  return toQueryResult(result);
-};
-
 export async function getAllImagesOwned(
   page: number,
 ): Promise<QueryResult<PaginatedResponse<ImageResponseDto>>> {
   const jwtToken = await getLoginSessionOrRedirect();
   return findAllImagesOwnedCached(jwtToken || null, page);
-}
-
-export async function findImageById(
-  id: string,
-): Promise<QueryResult<ImageResponseDto>> {
-  const jwtToken = await getLoginSessionOrRedirect();
-  return findImageByIdCached(id, jwtToken);
 }

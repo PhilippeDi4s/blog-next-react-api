@@ -8,7 +8,7 @@ export const LoginSchema = z.object({
     .min(3, "Senha precisa ter um mínimo de 3 caracteres"),
 });
 
-export const LoginResponseSchema = z.object({
+const LoginResponseSchema = z.object({
   accessToken: z.string(),
   expiresIn: z.number(),
 });

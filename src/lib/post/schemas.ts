@@ -122,7 +122,7 @@ export const PostResponseSchema = z.object({
 export const AdminUpdatePostSchema = AdminReasonSchema.extend(
   UpdatePostSchema.shape,
 );
-export const AdminPostFormValuesSchema = UpdatePostSchema.extend({
+const AdminPostFormValuesSchema = UpdatePostSchema.extend({
   deletedAt: z.string().nullable(),
 });
 
@@ -162,10 +162,6 @@ export const PostSearchParamsSchema = withDateRanges(
   [{ start: "startDate", end: "endDate" }],
 );
 
-export type PostFormValuesDto = z.infer<typeof PostBaseSchema>;
-
-export type CreatePostDto = z.infer<typeof CreatePostSchema>;
-export type UpdatePostDto = z.infer<typeof UpdatePostSchema>;
 
 export type PostFormStateDto = z.infer<typeof PostFormStateSchema>;
 

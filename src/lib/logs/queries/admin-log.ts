@@ -6,7 +6,7 @@ import { toQueryResult } from "@/utils/to-query-result";
 import { LogSearchParamsDto } from "../schemas/log-schemas";
 import { ActivityLog } from "../types/log-types";
 
-export async function findManyLogs(
+async function findManyLogs(
   token: string,
   params?: LogSearchParamsDto,
 ): Promise<QueryResult<PaginatedResponse<ActivityLog>>> {
