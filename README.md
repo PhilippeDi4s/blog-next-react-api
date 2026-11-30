@@ -5,7 +5,7 @@
 
 ## Visão Geral
 
-**Nome do pacote:** `blog` (versão `0.1.0`, definida em `package.json`). A interface apresenta posts publicados e páginas individuais em Markdown. Usuários autenticados podem gerenciar posts, perfil e imagens; a área administrativa oferece consultas e ações sobre usuários, posts, imagens e registros de atividade.
+**Nome do pacote:** `The Blog` (versão `0.1.0`, definida em `package.json`). A interface apresenta posts publicados e páginas individuais em Markdown. Usuários autenticados podem gerenciar posts, perfil e imagens; a área administrativa oferece consultas e ações sobre usuários, posts, imagens e registros de atividade.
 
 A aplicação é um frontend Next.js. Os dados e operações são fornecidos por uma API HTTP externa configurada por `API_URL`.
 
