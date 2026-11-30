@@ -11,8 +11,8 @@ import { BlockedFilter } from "./enums/isBlocked";
 import { DeletedFilter } from "./enums/isDeleted";
 import { withDateRanges } from "../sharedSchemas/dateRange";
 
-export const RoleSchema = z.enum(Roles, { error: "Papel de usuário inválido" });
-export const SessionStatusSchema = z.enum(SessionStatus);
+const RoleSchema = z.enum(Roles, { error: "Papel de usuário inválido" });
+const SessionStatusSchema = z.enum(SessionStatus);
 
 const userSearchDateFilter = z.preprocess((value) => {
   const emptyValue = emptyToUndefined(value);
@@ -111,7 +111,7 @@ export const UpdateUserSchema = CreateUserBase.omit({
   confirmPassword: true,
 });
 
-export const UserResponseSchema = z.object({
+const UserResponseSchema = z.object({
   id: z.string(),
   name: z.string(),
   email: z.email(),
@@ -125,11 +125,11 @@ export const UserResponseSchema = z.object({
   deletedAt: z.string().nullable(),
 });
 
-export const UpdateUserResponseSchema = UserResponseSchema.extend({
-  requiresReauthentication: z.boolean()
-})
+const UpdateUserResponseSchema = UserResponseSchema.extend({
+  requiresReauthentication: z.boolean(),
+});
 
-export const UserProfileResponseSchema = UserResponseSchema.extend({
+const UserProfileResponseSchema = UserResponseSchema.extend({
   publishedPostsCount: z.number().int().nonnegative(),
 });
 
@@ -201,14 +201,8 @@ export const UserSummarySchema = UserResponseSchema.pick({
   email: true,
 });
 
-export type CreateUserDto = z.infer<typeof CreateUserSchema>;
-export type UpdateUserDto = z.infer<typeof UpdateUserSchema>;
-export type UpdatePasswordDto = z.infer<typeof UpdatePasswordSchema>;
-
-export type UserSummaryDto = z.infer<typeof UserSummarySchema>;
 export type UserFormStateDto = z.infer<typeof UserFormStateSchema>;
 
-export type LoginDto = z.infer<typeof LoginSchema>;
 export type LoginFormStateDto = z.infer<typeof LoginFormStateSchema>;
 
 export type UserResponseDto = z.infer<typeof UserResponseSchema>;
@@ -218,7 +212,5 @@ export type UserProfileResponseDto = z.infer<typeof UserProfileResponseSchema>;
 export type AdminUpdateUserDto = z.infer<typeof AdminUpdateUserSchema>;
 export type AdminUpdateUserRoleDto = z.infer<typeof AdminUpdateUserRoleSchema>;
 export type AdminUserFormValuesDto = z.infer<typeof AdminUserFormValuesSchema>;
-
-export type AdminUserFormDto = z.infer<typeof AdminUserFormSchema>;
 
 export type UserSearchParamsDto = z.infer<typeof UserSearchParamsSchema>;

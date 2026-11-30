@@ -10,7 +10,7 @@ import { simulateDelay } from "@/utils/async-delay";
 import { redirect } from "next/navigation";
 
 export async function loginAction(
-  prevState: FormActionResult<LoginFormStateDto>,
+  _prevState: FormActionResult<LoginFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<LoginFormStateDto>> {
   await simulateDelay(2000);

@@ -40,6 +40,5 @@ export async function AdminLogIdPageContent({ params }: AdminLogIdPageProps) {
     );
   }
 
-  console.log(res.data.data[0])
   return <LogDataAdmin log={res.data.data[0]} />;
 }

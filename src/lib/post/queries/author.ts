@@ -5,7 +5,7 @@ import { PostResponseDto } from "../schemas";
 import { QueryResult } from "@/lib/shared/types/query";
 import { toQueryResult } from "@/utils/to-query-result";
 
-export const findAllPostsAuthor = async (jwtToken: string | null): Promise<QueryResult<PostResponseDto[]>> => {
+const findAllPostsAuthor = async (jwtToken: string | null): Promise<QueryResult<PostResponseDto[]>> => {
   "use cache";
   cacheTag("posts");
 
@@ -15,7 +15,7 @@ export const findAllPostsAuthor = async (jwtToken: string | null): Promise<Query
   return toQueryResult(result);
 };
 
-export const findPostByIdAuthor = async (
+const findPostByIdAuthor = async (
   id: string,
   jwtToken: string | null,
 ): Promise<QueryResult<PostResponseDto>> => {

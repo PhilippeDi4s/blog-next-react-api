@@ -5,7 +5,7 @@ import { ImageResponseDto, ImageSearchParamsDto } from "../schema";
 import { QueryResult } from "@/lib/shared/types/query";
 import { toQueryResult } from "@/utils/to-query-result";
 
-export async function findManyImages(
+async function findManyImages(
   token: string,
   params?: ImageSearchParamsDto,
 ): Promise<QueryResult<PaginatedResponse<ImageResponseDto>>> {
@@ -41,7 +41,7 @@ export async function findManyImages(
   return toQueryResult(result);
 }
 
-export async function findImageById(token: string, id: string): Promise<QueryResult<ImageResponseDto>> {
+async function findImageById(token: string, id: string): Promise<QueryResult<ImageResponseDto>> {
   const res = await findManyImages(token, { id });
   if (!res.success) return res;
 

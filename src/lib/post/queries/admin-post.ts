@@ -5,7 +5,7 @@ import { PostResponseDto, PostSearchParamsDto } from "../schemas";
 import { QueryResult } from "@/lib/shared/types/query";
 import { toQueryResult } from "@/utils/to-query-result";
 
-export async function findManyPosts(
+async function findManyPosts(
   token: string,
   params?: PostSearchParamsDto,
 ): Promise<QueryResult<PaginatedResponse<PostResponseDto>>> {
@@ -46,7 +46,7 @@ export async function findManyPosts(
   return toQueryResult(result);
 }
 
-export async function findPostById(token: string, id: string): Promise<QueryResult<PostResponseDto>> {
+async function findPostById(token: string, id: string): Promise<QueryResult<PostResponseDto>> {
   const res = await findManyPosts(token, { id });
 
   if (!res.success) return res;

@@ -11,7 +11,7 @@ import { apiRequest } from "@/utils/api-request";
 import { simulateDelay } from "@/utils/async-delay";
 
 export async function createUserAction(
-  prevState: FormActionResult<UserFormStateDto>,
+  _prevState: FormActionResult<UserFormStateDto>,
   formData: FormData,
 ): Promise<FormActionResult<UserFormStateDto>> {
   await simulateDelay(3000);

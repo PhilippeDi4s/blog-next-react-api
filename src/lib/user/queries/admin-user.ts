@@ -5,7 +5,7 @@ import { PaginatedResponse } from "@/lib/shared/types/pagination";
 import { QueryResult } from "@/lib/shared/types/query";
 import { toQueryResult } from "@/utils/to-query-result";
 
-export async function findManyUsers(
+async function findManyUsers(
   token: string,
   params?: UserSearchParamsDto,
 ): Promise<QueryResult<PaginatedResponse<UserResponseDto>>> {
@@ -80,7 +80,7 @@ export async function findManyUsers(
   return toQueryResult(res);
 }
 
-export async function findUserById(token: string, id: string): Promise<QueryResult<UserResponseDto>> {
+async function findUserById(token: string, id: string): Promise<QueryResult<UserResponseDto>> {
   const res = await findManyUsers(token, { id });
 
   if (!res.success) return res;

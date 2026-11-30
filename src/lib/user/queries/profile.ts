@@ -4,7 +4,7 @@ import type { UserProfileResponseDto } from "@/lib/user/schemas";
 import { authenticatedApiRequest } from "@/utils/authenticated-api-request";
 import { toQueryResult } from "@/utils/to-query-result";
 
-export async function findMyProfile(
+async function findMyProfile(
   token: string,
 ): Promise<QueryResult<UserProfileResponseDto>> {
   const result = await authenticatedApiRequest<UserProfileResponseDto>(
