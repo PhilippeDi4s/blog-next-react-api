@@ -23,7 +23,7 @@ export function LogFiltersForm({ filters }: { filters: LogSearchParamsDto }) {
         type="text"
         icon={TagIcon}
         placeholder="ID do log"
-        defaultValue={filters.id ?? ""}
+        defaultValue={filters.activityLogId ?? ""}
       />
       <InputSelect
         name="action"
