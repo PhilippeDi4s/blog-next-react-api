@@ -13,6 +13,10 @@ export async function PostFeatured() {
 
   const posts = postsRes.data;
 
+  if(posts.length < 1){
+    return;
+  }
+
   const post = posts[0];
 
   return (
