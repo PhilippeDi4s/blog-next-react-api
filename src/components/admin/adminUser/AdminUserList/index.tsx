@@ -108,12 +108,6 @@ export async function AdminUserList({ users }: AdminUserListProps) {
               statusClassName = " text-red-700";
             }
 
-            if (user.deletedAt) {
-              userState = "Excluído";
-              StatusIcon = ArchiveIcon;
-              statusClassName = " text-amber-700";
-            }
-
             if (user.isBlocked) {
               userState = "Bloqueado";
               StatusIcon = LockKeyholeIcon;

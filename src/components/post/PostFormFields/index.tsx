@@ -70,7 +70,7 @@ export function PostFormFields({
 
   return (
     <>
-      {slug != null && (
+      {slug && (
         <>
           <InputText
             labelText="Slug"

@@ -8,7 +8,6 @@ import {
 } from "../sharedSchemas/confirmAdminAction";
 import { SessionStatus } from "./enums/sessionStatus";
 import { BlockedFilter } from "./enums/isBlocked";
-import { DeletedFilter } from "./enums/isDeleted";
 import { withDateRanges } from "../sharedSchemas/dateRange";
 
 const RoleSchema = z.enum(Roles, { error: "Papel de usuário inválido" });
@@ -151,16 +150,12 @@ export const AdminUserFormValuesSchema = UserResponseSchema.pick({
   isLogged: true,
   sessionExpiresAt: true,
   sessionStatus: true,
-  deletedAt: true,
 });
 
 export const AdminUserFormSchema = UpdateUserSchema.extend({
   role: RoleSchema,
   isBlocked: z.boolean({ error: "Valor inválido para o bloqueio do usuário" }),
   isLogged: z.boolean({ error: "Valor inválido para a sessão do usuário" }),
-  deletedAt: z.iso
-    .datetime({ offset: true, error: "Data de arquivamento inválida" })
-    .nullable(),
 });
 
 export const UserSearchParamsSchema = withDateRanges(
@@ -175,7 +170,6 @@ export const UserSearchParamsSchema = withDateRanges(
     ),
     isLogged: z.preprocess(emptyToUndefined, z.stringbool().optional()),
     isBlocked: booleanFilter(BlockedFilter.INCLUDE_ALL),
-    isDeleted: booleanFilter(DeletedFilter.INCLUDE),
     startDate: userSearchDateFilter,
     endDate: userSearchDateFilter,
     sessionExpiresStartDate: userSearchDateFilter,

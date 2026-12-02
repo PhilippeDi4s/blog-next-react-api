@@ -1,5 +1,4 @@
 import { setUserBlockStatusAdminAction } from "@/app/actions/admin/user/set-user-block-status-admin-action";
-import { setUserArchiveStatusAdminAction } from "@/app/actions/admin/user/set-user-archive-status-admin-action";
 import { updateUserAdminAction } from "@/app/actions/admin/user/update-user-admin-action";
 import { updateRoleAdminAction } from "@/app/actions/admin/user/update-role-user-admin-action";
 import { forceLogoutUserAdminAction } from "@/app/actions/admin/login/force-logout-user-admin-action";
@@ -67,19 +66,6 @@ export function buildUserActions(
       needsPassword: true,
       run: (reason) =>
         forceLogoutUserAdminAction(userId, { password: password, reason }),
-    });
-  }
-
-  if (changed.deletedAt) {
-    actions.push({
-      key: formPayload.deletedAt ? "softDeleteUser" : "restoreUser",
-      label: formPayload.deletedAt ? "Arquivar usuário" : "Restaurar usuário",
-      needsPassword: true,
-      run: (reason) =>
-        setUserArchiveStatusAdminAction(userId, Boolean(formPayload.deletedAt), {
-          password,
-          reason,
-        }),
     });
   }
 

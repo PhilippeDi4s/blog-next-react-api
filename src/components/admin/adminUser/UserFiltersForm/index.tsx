@@ -4,7 +4,6 @@ import { InputDate } from "@/components/ui/InputDate";
 import { InputSelect } from "@/components/ui/InputSelect";
 import { InputText } from "@/components/ui/InputText";
 import { blockedFilterOptions } from "@/lib/user/enums/isBlocked";
-import { deletedFilterOptions } from "@/lib/user/enums/isDeleted";
 import { roleOptions } from "@/lib/user/enums/roles";
 import { sessionStatusOptions } from "@/lib/user/enums/sessionStatus";
 import { UserSearchParamsDto } from "@/lib/user/schemas";
@@ -69,13 +68,6 @@ export function UserFiltersForm({ filters }: { filters: UserSearchParamsDto }) {
         defaultValue={filters.sessionStatus}
         className="w-48! min-w-48!"
         options={sessionStatusOptions}
-      />
-      <InputSelect
-        name="isDeleted"
-        labelText="Status da conta"
-        defaultValue={String(filters.isDeleted ?? "all")}
-        className="w-48! min-w-48!"
-        options={deletedFilterOptions}
       />
       <InputDate
         name="startDate"

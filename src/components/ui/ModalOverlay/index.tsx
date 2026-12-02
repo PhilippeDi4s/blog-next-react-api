@@ -29,6 +29,7 @@ export function ModalOverlay({
       <button
         type="button"
         aria-label="Fechar"
+        disabled={!isDismissible}
         className="mt-2 ml-0 md:mt-5 md:ml-5 bg-mauve-800 p-2 rounded-full cursor-pointer transition hover:scale-105"
         onClick={handleCloseModal}
       >

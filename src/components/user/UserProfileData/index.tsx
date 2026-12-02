@@ -1,4 +1,5 @@
 import { CollapsibleCard } from "@/components/layout/CollapsibleCard";
+import { roleOptions } from "@/lib/user/enums/roles";
 import { UserProfileResponseDto } from "@/lib/user/schemas";
 import { formatDate } from "@/utils/format-datetime";
 import {
@@ -23,7 +24,11 @@ export function UserProfileData({ profile }: UserProfileDataProps) {
     >
       <ProfileValue label="Nome" icon={UserIcon} value={profile.name} />
       <ProfileValue label="E-mail" icon={MailIcon} value={profile.email} />
-      <ProfileValue label="Cargo" icon={ShieldIcon} value={profile.role} />
+      <ProfileValue
+        label="Cargo"
+        icon={roleOptions.find((role) => role.value === profile.role)?.icon ?? ShieldIcon}
+        value={roleOptions.find((role) => role.value === profile.role)?.label}
+      />
       <ProfileValue
         label="Conta criada"
         icon={CalendarPlusIcon}

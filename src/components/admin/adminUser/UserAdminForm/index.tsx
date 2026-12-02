@@ -4,7 +4,7 @@ import { AdminUserFormValuesDto } from "@/lib/user/schemas";
 import { InputText } from "@/components/ui/InputText";
 import { InputSelect } from "@/components/ui/InputSelect";
 import { roleOptions, Roles } from "@/lib/user/enums/roles";
-import {  useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ConfirmAdminActionModal } from "../../ConfirmAdminActionModal";
 import { getFieldErrors } from "@/lib/forms/get-field-errors";
@@ -12,10 +12,9 @@ import { useUserAdminForm } from "@/lib/user/useUserAdminForm";
 import { Notice, redirectWithNotice } from "@/lib/notifications";
 import { InfoMessage } from "@/components/ui/InfoMessage";
 import { showMessage } from "@/lib/notifications/toast/show-message";
+import { DeleteUserAdminSection } from "@/components/admin/adminUser/DeleteUserAdminSection";
 import {
-  ArchiveIcon,
   CheckIcon,
-  CircleCheckIcon,
   LockKeyholeIcon,
   LockKeyholeOpenIcon,
   LogOutIcon,
@@ -42,9 +41,7 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
     hasChanges,
   } = useUserAdminForm(userId, initialData);
 
-  const [archivedIntent, setArchivedIntent] = useState(
-    current.deletedAt !== null,
-  );
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const errorsByField = getFieldErrors(fieldErrors);
 
@@ -71,6 +68,7 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
           name="name"
           error={errorsByField.name}
           value={current.name}
+          disabled={isDeleting}
           onChange={(e) => {
             setCurrent((prev) => ({
               ...prev,
@@ -87,6 +85,7 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
           icon={MailIcon}
           error={errorsByField.email}
           value={current.email}
+          disabled={isDeleting}
           onChange={(e) => {
             setCurrent((prev) => ({
               ...prev,
@@ -100,39 +99,9 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
           name="role"
           error={errorsByField.role}
           value={current.role}
+          disabled={isDeleting}
           onChange={(value) => setCurrent({ ...current, role: value as Roles })}
           options={roleOptions}
-        />
-
-        <InputSelect
-          labelText="Situação do usuário"
-          name="deletedAt"
-          error={errorsByField.deletedAt}
-          value={archivedIntent ? "archived" : "active"}
-          onChange={(value) => {
-            const archived = value === "archived";
-            setArchivedIntent(archived);
-            setCurrent((prev) => ({
-              ...prev,
-              deletedAt: archived
-                ? (initialData.deletedAt ?? new Date().toISOString())
-                : null,
-            }));
-          }}
-          options={[
-            {
-              label: "Ativo",
-              value: "active",
-              icon: CircleCheckIcon,
-              iconClassName: "text-green-600",
-            },
-            {
-              label: "Arquivado",
-              value: "archived",
-              icon: ArchiveIcon,
-              iconClassName: "text-amber-700",
-            },
-          ]}
         />
 
         <InputSelect
@@ -140,6 +109,7 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
           name="isBlocked"
           error={errorsByField.isBlocked}
           value={current.isBlocked ? "true" : "false"}
+          disabled={isDeleting}
           onChange={(value) => {
             setCurrent((prev) => ({
               ...prev,
@@ -164,8 +134,9 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
         {current.sessionStatus === SessionStatus.ACTIVE && (
           <>
             <InputSelect
-            defaultValue={current.isLogged ? "true" : "false"}
-            labelText="Status da seção"
+              disabled={isDeleting}
+              defaultValue={current.isLogged ? "true" : "false"}
+              labelText="Status da seção"
               name="isLogged"
               options={[
                 {
@@ -197,15 +168,30 @@ export function UserAdminForm({ userId, initialData }: UserAdminFormProps) {
         )}
 
         <div className="flex gap-2 w-full">
-          <Button variant="danger" type="submit" disabled={!hasChanges}>
+          <Button
+            variant="danger"
+            type="submit"
+            disabled={!hasChanges || isDeleting}
+          >
             Atualizar
           </Button>
 
-          <Button variant="default" type="button" onClick={handleCancelForm}>
+          <Button
+            variant="default"
+            type="button"
+            onClick={handleCancelForm}
+            disabled={isDeleting}
+          >
             Cancelar
           </Button>
         </div>
       </form>
+      <DeleteUserAdminSection
+        userId={userId}
+        userName={current.name}
+        disabled={isDeleting}
+        onSubmittingChange={setIsDeleting}
+      />
       <ConfirmAdminActionModal {...modalProps} />
     </>
   );
