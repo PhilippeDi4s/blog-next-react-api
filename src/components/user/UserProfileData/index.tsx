@@ -26,8 +26,14 @@ export function UserProfileData({ profile }: UserProfileDataProps) {
       <ProfileValue label="E-mail" icon={MailIcon} value={profile.email} />
       <ProfileValue
         label="Cargo"
-        icon={roleOptions.find((role) => role.value === profile.role)?.icon ?? ShieldIcon}
-        value={roleOptions.find((role) => role.value === profile.role)?.label}
+        icon={
+          roleOptions.find((role) => role.value === profile.role)?.icon ??
+          ShieldIcon
+        }
+        value={
+          roleOptions.find((role) => role.value === profile.role)?.label ??
+          profile.role
+        }
       />
       <ProfileValue
         label="Conta criada"
