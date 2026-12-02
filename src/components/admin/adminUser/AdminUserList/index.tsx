@@ -3,7 +3,6 @@ import { SESSION_STATUS_LABELS } from "@/lib/user/enums/sessionStatus";
 import { roleLabels } from "@/lib/user/enums/roles";
 import {
   ActivityIcon,
-  ArchiveIcon,
   Calendar1Icon,
   CalendarIcon,
   CheckIcon,

@@ -6,9 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "migrate": "drizzle-kit migrate",
-    "seed": "tsx src/db/drizzle/seed.ts"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@uiw/react-md-editor": "^4.0.11",

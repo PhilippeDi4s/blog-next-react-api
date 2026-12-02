@@ -8,7 +8,13 @@ import { showMessage } from "@/lib/notifications/toast/show-message";
 import { MailIcon, UserIcon } from "lucide-react";
 import { useActionState, useEffect, useState } from "react";
 
-export function UpdateUserForm({ name, email }: { name: string; email: string }) {
+export function UpdateUserForm({
+  name,
+  email,
+}: {
+  name: string;
+  email: string;
+}) {
   const initialState = {
     formState: UserFormStateSchema.parse({ name, email }),
     errors: [],
@@ -19,13 +25,20 @@ export function UpdateUserForm({ name, email }: { name: string; email: string })
     initialState,
   );
   const [values, setValues] = useState(state.formState);
+  const [prevState, setPrevState] = useState(state);
   const hasChanges = values.name !== name || values.email !== email;
+
+  if (state !== prevState) {
+    setPrevState(state);
+    if (state.errors.length > 0) {
+      setValues(state.formState);
+    }
+  }
 
   useEffect(() => {
     if (state.errors.length === 0) return;
     showMessage.dismiss();
     state.errors.forEach((error) => showMessage.error(error.message));
-    setValues(state.formState);
   }, [state]);
 
   return (
